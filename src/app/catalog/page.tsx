@@ -350,12 +350,12 @@ function CatalogContent() {
 
       {/* Mobile Filter Drawer */}
       {mobileFilterOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-[70] lg:hidden flex">
           <div
             className="fixed inset-0 bg-black/40 backdrop-blur-xs"
             onClick={() => setMobileFilterOpen(false)}
           />
-          <div className="relative ml-auto w-full max-w-xs bg-white h-full overflow-y-auto p-5 shadow-2xl">
+          <div className="relative ml-auto w-full max-w-xs bg-white h-full overflow-y-auto p-5 pb-10 shadow-2xl">
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-stone-200">
               <h2 className="font-display text-lg font-bold">Filtrlar</h2>
               <button
