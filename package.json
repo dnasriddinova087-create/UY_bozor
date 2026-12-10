@@ -1,0 +1,35 @@
+{
+  "name": "uybozor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UYBOZOR — Uyingiz uchun barcha kerakli narsalar! Premium maishiy texnika va uy-ro'zg'or buyumlari internet-do'koni.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.49.4",
+    "jspdf": "^3.0.1",
+    "jspdf-autotable": "^5.0.2",
+    "lucide-react": "^0.487.0",
+    "next": "^15.5.9",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@tailwindcss/postcss": "^4.1.4",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.24.0",
+    "eslint-config-next": "^15.5.9",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3"
+  }
+}
