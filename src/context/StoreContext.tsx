@@ -1445,6 +1445,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const updateSeasonalSetting = useCallback(
     async (setting: SeasonalSetting) => {
+      if (!isAdmin) return;
       if (isLiveSupabase) {
         const supabase = getSupabaseBrowserClient();
         await supabase
@@ -1468,11 +1469,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       });
       pushToast({ title: "Mavsumiy dizayn yangilandi", variant: "success" });
     },
-    [isLiveSupabase, pushToast]
+    [isAdmin, isLiveSupabase, pushToast]
   );
 
   const setSeasonMode = useCallback(
     async (autoMode: boolean, overrideSeason: SeasonKey | null) => {
+      if (!isAdmin) return;
       if (isLiveSupabase) {
         const supabase = getSupabaseBrowserClient();
         await supabase
@@ -1499,7 +1501,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         variant: "success",
       });
     },
-    [isLiveSupabase, pushToast]
+    [isAdmin, isLiveSupabase, pushToast]
   );
 
   const addExpense = useCallback(

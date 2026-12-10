@@ -16,8 +16,7 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/ProductCard";
 import { CategoryIcon } from "@/components/CategoryIcon";
-import { SEASON_VISUALS, getTashkentDateDisplay } from "@/lib/seasons";
-import type { SeasonKey } from "@/types/database";
+import { SEASON_VISUALS } from "@/lib/seasons";
 
 export default function HomePage() {
   const {
@@ -28,13 +27,11 @@ export default function HomePage() {
     activeSeason,
     activeSeasonalSetting,
     isAutoSeason,
-    setSeasonMode,
   } = useStore();
 
   const [selectedCategoryTab, setSelectedCategoryTab] = useState<string>("all");
 
   const seasonVisual = SEASON_VISUALS[activeSeason];
-  const tashkentTime = useMemo(() => getTashkentDateDisplay(), []);
 
   const activeProducts = useMemo(
     () => products.filter((p) => p.is_active),
@@ -169,39 +166,6 @@ export default function HomePage() {
                   0% muddatli to&apos;lov
                 </span>
               </div>
-            </div>
-
-            {/* Interactive 4-Season Switcher Pill (bottom-right) */}
-            <div className="mt-8 lg:mt-0 lg:absolute lg:bottom-6 lg:right-8 flex flex-wrap items-center gap-1.5 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 p-1.5">
-              {(["winter", "spring", "summer", "autumn"] as SeasonKey[]).map(
-                (sk) => {
-                  const active = activeSeason === sk && !isAutoSeason;
-                  const isCurrentAuto = activeSeason === sk && isAutoSeason;
-                  return (
-                    <button
-                      key={sk}
-                      onClick={() => setSeasonMode(false, sk)}
-                      className={`rounded-xl px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
-                        active || isCurrentAuto
-                          ? "bg-white text-zinc-950 shadow-sm"
-                          : "text-white/80 hover:bg-white/15"
-                      }`}
-                    >
-                      {SEASON_VISUALS[sk].particleSymbol}{" "}
-                      {SEASON_VISUALS[sk].labelUz.split(" ")[0]}
-                    </button>
-                  );
-                }
-              )}
-              {!isAutoSeason && (
-                <button
-                  onClick={() => setSeasonMode(true, null)}
-                  className="rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-white/15 transition cursor-pointer"
-                  title={`Toshkent vaqti: ${tashkentTime}`}
-                >
-                  Avto
-                </button>
-              )}
             </div>
           </div>
         </div>
