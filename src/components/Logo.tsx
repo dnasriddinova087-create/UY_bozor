@@ -47,14 +47,14 @@ export function UybozorLogo({ compact = false, dark = false }: LogoProps) {
       {!compact && (
         <div className="flex flex-col leading-none">
           <span
-            className={`font-display text-lg font-extrabold tracking-tight ${
+            className={`font-display text-base sm:text-lg font-extrabold tracking-tight ${
               dark ? "text-white" : "text-zinc-950"
             }`}
           >
             UY<span style={{ color: "var(--season-accent)" }}>BOZOR</span>
           </span>
           <span
-            className={`mt-0.5 text-[10px] font-medium tracking-wide ${
+            className={`mt-0.5 hidden sm:block text-[10px] font-medium tracking-wide ${
               dark ? "text-zinc-400" : "text-zinc-500"
             }`}
           >

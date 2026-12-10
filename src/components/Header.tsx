@@ -126,13 +126,13 @@ export function Header() {
       </div>
 
       {/* Main Navigation Row */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 md:h-[72px] items-center justify-between gap-3 md:gap-5">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="flex h-16 md:h-[72px] items-center justify-between gap-2 md:gap-5">
           {/* Mobile menu toggle + Logo */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 text-zinc-700 hover:bg-stone-100"
+              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 text-zinc-700 hover:bg-stone-100"
               aria-label="Menyuni ochish"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -204,10 +204,10 @@ export function Header() {
           </div>
 
           {/* Right Action Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <Link
               href="/favorites"
-              className="relative inline-flex h-10 w-10 md:w-auto md:px-3 items-center justify-center gap-1.5 rounded-xl border border-transparent hover:border-stone-200 hover:bg-stone-50 text-zinc-700 transition"
+              className="relative inline-flex h-9 w-9 sm:h-10 sm:w-10 md:w-auto md:px-3 items-center justify-center gap-1.5 rounded-xl border border-transparent hover:border-stone-200 hover:bg-stone-50 text-zinc-700 transition"
               title="Sevimlilar"
             >
               <Heart className="h-5 w-5" />
@@ -221,7 +221,7 @@ export function Header() {
 
             <Link
               href="/cart"
-              className="relative inline-flex h-10 w-10 md:w-auto md:px-3 items-center justify-center gap-1.5 rounded-xl border border-transparent hover:border-stone-200 hover:bg-stone-50 text-zinc-700 transition"
+              className="relative inline-flex h-9 w-9 sm:h-10 sm:w-10 md:w-auto md:px-3 items-center justify-center gap-1.5 rounded-xl border border-transparent hover:border-stone-200 hover:bg-stone-50 text-zinc-700 transition"
               title="Savatcha"
             >
               <ShoppingBag className="h-5 w-5" />
@@ -238,7 +238,7 @@ export function Header() {
 
             <Link
               href="/account"
-              className="inline-flex h-10 px-3 items-center gap-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-zinc-800 text-sm font-medium transition"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-auto sm:px-3 items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-zinc-800 text-sm font-medium transition"
             >
               <User className="h-4 w-4" />
               <span className="hidden md:inline max-w-[96px] truncate">
